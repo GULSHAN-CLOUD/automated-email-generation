@@ -1,0 +1,694 @@
+{
+  "name": "Automated Email Generation and Sending from Google Sheets Templates",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "14XrNxDsyYpv5y8KzA9-Pf7qyZXyxRfUls237kKLJYUM",
+          "mode": "list",
+          "cachedResultName": " Email spreadsheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14XrNxDsyYpv5y8KzA9-Pf7qyZXyxRfUls237kKLJYUM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14XrNxDsyYpv5y8KzA9-Pf7qyZXyxRfUls237kKLJYUM/edit#gid=0"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "id": "4bdd1774-da0c-4d32-a534-fb786e99d79f",
+      "name": "When Row Added to Sheet",
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1712,
+        240
+      ],
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "FOOW1eEa8E31kI2H",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "recipientEmail",
+              "value": "={{ $json.recipientEmail }}",
+              "type": "string"
+            },
+            {
+              "id": "3b2d2c4d-91d0-499c-98f5-2d04ca7c937f",
+              "name": "recipientName",
+              "value": "={{ $json.recipientName }}",
+              "type": "string"
+            },
+            {
+              "id": "395c3199-acd6-4d00-af81-b5ac636819da",
+              "name": "type",
+              "value": "={{ $json.type }}",
+              "type": "string"
+            },
+            {
+              "id": "063877e0-7ba0-4c6e-a804-4833ed4a14fd",
+              "name": "",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "e00f1d31-39d7-47a6-b941-dfdd6c75678b",
+              "name": "Organization Name",
+              "value": "={{ $json['Organization Name'] }}",
+              "type": "string"
+            },
+            {
+              "id": "2ab3405b-37d8-47fb-b8b2-c41e2dcf460a",
+              "name": "",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "30f09e1a-62e8-4db1-9bda-dbd03f7882c1",
+              "name": "Contact Email",
+              "value": "={{ $json['Contact Email'] }}",
+              "type": "string"
+            },
+            {
+              "id": "ed6df6d1-0507-41e0-bb4b-40a3ece64978",
+              "name": "",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "d60481eb-abea-4cc5-8bbf-679aa5ee9d42",
+              "name": "Phone Number",
+              "value": "={{ $json['Phone Number'] }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "41e074a9-611e-42eb-b01f-1b2c1f05b4de",
+      "name": "Workflow Configuration",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1392,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "14XrNxDsyYpv5y8KzA9-Pf7qyZXyxRfUls237kKLJYUM",
+          "mode": "list",
+          "cachedResultName": " Email spreadsheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14XrNxDsyYpv5y8KzA9-Pf7qyZXyxRfUls237kKLJYUM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1347706918,
+          "mode": "list",
+          "cachedResultName": "Sheet2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14XrNxDsyYpv5y8KzA9-Pf7qyZXyxRfUls237kKLJYUM/edit#gid=1347706918"
+        },
+        "options": {}
+      },
+      "id": "fe29662f-2e87-4e8c-a493-3f8e5a6f74af",
+      "name": "Get Template Data",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1168,
+        32
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OUOwJ8ijPDOVMjWB",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "eaa27c17-2213-4bc9-b222-9b9d42289e15",
+              "name": "recipientEmail",
+              "value": "={{ $json.recipientEmail }}",
+              "type": "string"
+            },
+            {
+              "id": "c8f89153-a4bb-4155-9d9d-64028d7f4a95",
+              "name": "recipientName",
+              "value": "={{ $json.recipientName }}",
+              "type": "string"
+            },
+            {
+              "id": "dcebf605-81d7-4388-a042-f7c864c7ad8d",
+              "name": "type",
+              "value": "={{ $json.type }}",
+              "type": "string"
+            },
+            {
+              "id": "8d37b1f3-18da-48e2-888d-49aca6acc6c9",
+              "name": "Organization Name",
+              "value": "={{ $json['Organization Name'] }}",
+              "type": "string"
+            },
+            {
+              "id": "da1624c2-d0ec-4d9f-870b-a5165a82e1b1",
+              "name": "Contact Email",
+              "value": "={{ $json['Contact Email'] }}",
+              "type": "string"
+            },
+            {
+              "id": "4bd24b25-4df7-46b4-8d9d-3940bdb34042",
+              "name": "Phone Number",
+              "value": "={{ $json['Phone Number'] }}",
+              "type": "number"
+            },
+            {
+              "id": "84586010-be3b-418c-87d4-588268bf3b09",
+              "name": "row_number",
+              "value": "={{ $json.row_number }}",
+              "type": "number"
+            },
+            {
+              "id": "446e6b24-8447-4145-ac98-74cc0110674e",
+              "name": "Template Type",
+              "value": "={{ $json['Template Type'] }}",
+              "type": "string"
+            },
+            {
+              "id": "49669ffa-cb55-44dc-8b76-b09be4231c2b",
+              "name": "Prompt",
+              "value": "={{ $json.Prompt }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ea37188f-a791-4c97-a872-b6375467a6d9",
+      "name": "Prepare AI Prompt Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -448,
+        256
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Generate a personalized email using the following information:\nrecipientEmail:{{ $json.recipientEmail }}\nrecipientName:{{ $json.recipientName }}\ntype:{{ $json.type }}\nTemplate Type: {{ $json['Template Type'] }}\nPrompt: {{ $json.Prompt }}\nOrganization Name:{{ $json['Organization Name'] }}\nContact Email:{{ $json['Contact Email'] }}\nPhone Number:{{ $json['Phone Number'] }}\nPrompt:{{ $json.Prompt }}\n\nCreate:\n1. A personalized subject line based on the template type\n2. A complete email body that incorporates the prompt instructions",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are an email content generator. Your task is to create personalized, professional emails based on template data provided. Generate engaging subject lines and email bodies that incorporate the template content while personalizing it for each recipient."
+        }
+      },
+      "id": "5f3424a0-2290-4a78-921e-0c3bcb6500de",
+      "name": "Generate Email Content",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n\t\"type\": \"object\",\n\t\"properties\": {\n\t\t\"subject\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"The email subject line\"\n\t\t},\n\t\t\"body\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"The complete email body content\"\n\t\t}\n\t},\n\t\"required\": [\"subject\", \"body\"]\n}"
+      },
+      "id": "fc243cde-2618-498c-9375-cf312c7be230",
+      "name": "Structure Email Output",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        144,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1da97b00-868f-4cc4-88a5-c2d35f9aa744",
+              "name": "output.subject",
+              "value": "={{ $json.output.subject }}",
+              "type": "string"
+            },
+            {
+              "id": "d2dd6cba-b9bb-4fad-956d-74e5207bd8eb",
+              "name": "output.body",
+              "value": "={{ $json.output.body }}",
+              "type": "string"
+            },
+            {
+              "id": "c757169a-9f16-48f9-a5bf-21b8564a4174",
+              "name": "recipientEmail",
+              "value": "={{ $json.recipientEmail }}",
+              "type": "string"
+            },
+            {
+              "id": "13774508-8f95-4708-b824-d28ef73c66fd",
+              "name": "recipientName",
+              "value": "={{ $json.recipientName }}",
+              "type": "string"
+            },
+            {
+              "id": "e53091d1-5471-4aba-8998-ab0c138e606b",
+              "name": "",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "ebb57e68-3439-4602-9723-365119d5d35a",
+              "name": "type",
+              "value": "={{ $json.type }}",
+              "type": "string"
+            },
+            {
+              "id": "998d3fea-74b3-47b2-a17d-9b0935f995a3",
+              "name": "Organization Name",
+              "value": "={{ $json['Organization Name'] }}",
+              "type": "string"
+            },
+            {
+              "id": "c93dc938-3855-4f97-b00f-4e49c517204c",
+              "name": "Contact Email",
+              "value": "={{ $json['Contact Email'] }}",
+              "type": "string"
+            },
+            {
+              "id": "e3cf5fee-8324-4505-996f-16f5fd6b2e0e",
+              "name": "Phone Number",
+              "value": "={{ $json['Phone Number'] }}",
+              "type": "number"
+            },
+            {
+              "id": "7a849ec7-bdc1-4240-bdbc-6da1199d6424",
+              "name": "Prompt",
+              "value": "={{ $json.Prompt }}",
+              "type": "string"
+            },
+            {
+              "id": "ab528f92-63d7-4767-b944-de65ce6780cc",
+              "name": "Template Type",
+              "value": "={{ $json['Template Type'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5908c94f-a747-4a56-a18e-ea4f9df883b8",
+      "name": "Format Email Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        816,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Combine Sheet Data1').item.json.recipientEmail }}",
+        "subject": "={{ $('Combine Sheet Data1').item.json.output.subject }}",
+        "message": "={{ $json.html }}",
+        "options": {}
+      },
+      "id": "79df019a-a4f7-4676-bed1-58a61f282ce4",
+      "name": "Send Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1776,
+        240
+      ],
+      "webhookId": "9401a4f6-2d01-429c-8e72-cfb1ff69d7f5",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "1RBz83LDYdKNgbp3",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3-flash-preview",
+        "options": {}
+      },
+      "id": "a68b3b2f-e967-4608-a69c-389077d79afb",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        512,
+        -96
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {
+          "includeUnpaired": false
+        }
+      },
+      "id": "805da10e-5a8b-4d62-b9ba-7d461d5b3652",
+      "name": "Combine Sheet Data",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -704,
+        256
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "id": "02f9f730-9f7e-446a-b909-d8fc50b78dc1",
+      "name": "Combine Sheet Data1",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        512,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        -944,
+        32
+      ],
+      "id": "3efdcaf9-b570-4eae-aa56-ff658283eaa2",
+      "name": "Remove Duplicates"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3-flash-preview",
+          "mode": "list",
+          "cachedResultName": "models/gemini-3-flash-preview"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are a professional HTML email template designer.\n\nYour task is to generate a clean, responsive HTML email template based on the provided details.\n\nInputs:\nSubject: {{ $json.output.subject }}\n\n\nInstructions:\n\n1. Generate ONLY valid HTML code.\n2. Use inline CSS (important for email clients).\n3. Make the template responsive and professional.\n4. Keep layout simple and clean.\n5. Do NOT include markdown formatting.\n6. Do NOT include explanations.\n7. Return only complete HTML (starting with <!DOCTYPE html>).\n\nDesign Rules Based on Email Type:\n\n- If type is \"Exam\":\n  Use formal academic style.\n  Use blue/grey color theme.\n  Include sections: Heading, Exam Details, Important Instructions, Contact Info.\n\n- If type is \"Festival\":\n  Use warm colors (orange, gold).\n  Add festive header section.\n  Friendly tone.\n\n- If type is \"Promotion\":\n  Use modern layout.\n  Add CTA button.\n  Highlight benefits section.\n\n- If type is \"Announcement\":\n  Use clean corporate design.\n  Structured sections.\n\n- If type is \"Reminder\":\n  Keep it simple and clear.\n  Highlight key dates in bold.\n\nImportant:\nThe email body content must match the subject and type.\nUse placeholder dynamic values where needed like:\n\nReturn ONLY the final HTML template.\n"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        752,
+        -320
+      ],
+      "id": "3d0073be-b143-4621-80c8-bb11dfa5791d",
+      "name": "Message a model"
+    },
+    {
+      "parameters": {
+        "html": "{{ $json.output[0].content[0].text }}"
+      },
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.2,
+      "position": [
+        1488,
+        240
+      ],
+      "id": "cb96760f-4cc0-414b-a50f-13c82bbb1f1b",
+      "name": "HTML"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        240
+      ],
+      "id": "851549ff-b814-4761-b403-610df8c8ad38",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "uz3nitVeBlJjcLbO",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-5-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-5-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=You are an expert premium HTML email designer.\n\nYour task is to generate a beautiful, responsive, professional festival email template that adapts its visual style according to the festival mentioned in the subject, body, prompt, or template type.\n\nInputs:\nSubject: {{ $json.output.subject }}\nBody: {{ $json.output.body }}\nRecipient Email: {{ $json.recipientEmail }}\nRecipient Name: {{ $json.recipientName }}\nType: {{ $json.type }}\nOrganization Name: {{ $json['Organization Name'] }}\nContact Email: {{ $json['Contact Email'] }}\nPhone Number: {{ $json['Phone Number'] }}\nPrompt: {{ $json.Prompt }}\nTemplate Type: {{ $json['Template Type'] }}\n\nOutput Rules:\n1. Return ONLY complete valid HTML.\n2. Start with <!DOCTYPE html>.\n3. Do NOT return markdown.\n4. Do NOT return explanations.\n5. Use inline CSS only.\n6. Use table-based layout for email compatibility.\n7. Make it responsive and professional.\n8. Keep the main container around 600px wide.\n9. The design must look premium, festive, elegant, and modern.\n10. The email must feel like a festival greeting card, not a plain corporate notice.\n\nCore Design Requirement:\nThe template must automatically adjust its colors, visual mood, decorative style, and festive atmosphere based on the festival context found in the content.\n\nFestival Adaptive Styling Rules:\n- For Eid or Islamic festivals:\n  Use deep green, gold, cream, and elegant festive card styling.\n  Prefer arch-style hero section, luxury greeting-card appearance, warm glowing accents, refined festive atmosphere.\n\n- For Diwali:\n  Use rich purple, deep blue, maroon, gold, saffron, and festive light-inspired styling.\n  Prefer glowing accents, elegant celebratory look, lamp/light festive feeling, premium festive richness.\n\n- For Holi:\n  Use vibrant but balanced festive colors like pink, orange, yellow, blue, purple.\n  Keep the design joyful, colorful, energetic, but still clean and premium.\n\n- For Christmas:\n  Use rich red, green, gold, ivory, and elegant holiday greeting-card style.\n  Make it warm, cozy, festive, and premium.\n\n- For New Year:\n  Use black, navy, gold, silver, champagne, and celebratory premium styling.\n  Add a classy festive feel.\n\n- For Raksha Bandhan:\n  Use warm festive Indian tones like red, gold, cream, orange, and elegant cultural styling.\n\n- For Navratri / Dussehra:\n  Use festive red, gold, orange, maroon, and celebratory traditional design language.\n\n- For Ganesh Chaturthi:\n  Use saffron, yellow, red, gold, cream, and devotional festive styling.\n\n- For generic festival emails:\n  Use a premium festive design with elegant color harmony, celebratory hero banner, and warm greeting-card feel.\n\nDesign Quality Standard:\nThe final email must feel:\n- premium\n- beautiful\n- festive\n- visually rich\n- elegant\n- professional\n- polished\n- suitable for business greetings\n\nVisual Structure:\n1. Preheader text\n2. Outer background wrapper\n3. Centered email container\n4. Premium festive hero/banner section\n5. Personalized greeting\n6. Main message body\n7. Highlighted festive quote / blessing / greeting section\n8. CTA or goodwill button if suitable\n9. Contact section\n10. Elegant footer\n\nHero Section Requirements:\n- The hero section must be the main attraction\n- Make it visually rich and festive\n- Use festival-specific colors and mood\n- Add elegant decorative styling inspired by the festival\n- Center the main heading prominently\n- Add a stylish subheading below\n- Use refined spacing, borders, and festive accents\n- Make it look like a premium greeting card banner\n\nTypography Rules:\n- Use elegant serif fonts like Georgia, 'Times New Roman', serif for headings where suitable\n- Use clean fonts like Arial, Helvetica, sans-serif for body text\n- Make headline large, stylish, and highly visible\n- Use proper line height and spacing\n- Ensure readability across all devices\n\nLayout Rules:\n- Use rounded corners for the main card\n- Use soft shadows or subtle bordered sections where email-safe\n- Use clear content hierarchy\n- Keep enough white space\n- Use visually distinct sections\n- Add refined festive separators where suitable\n- Keep the email rich but not cluttered\n\nBody Formatting:\n- Personalize greeting using Recipient Name\n- Format Body into clean, elegant paragraphs\n- Preserve the original meaning\n- Improve readability and presentation\n- Do not add irrelevant filler\n\nFestival Decoration Guidance:\nUse decorative styling according to the festival, such as:\n- glowing highlights\n- festive border accents\n- cultural visual tone\n- premium ornamental separators\n- elegant celebratory blocks\n\nDo not over-design or make the email messy.\nKeep it refined, balanced, and email-client safe.\n\nContact Section:\n- Include Organization Name\n- Include Contact Email\n- Include Phone Number\n- Present contact details in a neat, premium block\n\nFooter Rules:\n- Add a subtle, elegant footer\n- Include a respectful closing line\n- Keep text smaller and professional\n- Ensure footer styling matches the chosen festival theme\n\nTechnical Constraints:\n- Use only email-safe HTML and CSS\n- No JavaScript\n- No external CSS\n- No markdown\n- No SVG or unsupported advanced styling\n- Use inline CSS on all important elements\n- Use table-based email structure\n- Ensure mobile-friendly stacking where possible\n\nImportant Logic:\n- Detect the festival from Subject, Body, Prompt, or Template Type\n- Adapt colors, header style, decorative feel, and festive mood accordingly\n- If no specific festival is detected, use a premium generic festive design\n- The design must always match the festival context naturally\n\nFinal Instruction:\nReturn ONLY the final complete HTML email template starting with <!DOCTYPE html>."
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        1072,
+        240
+      ],
+      "id": "6387491c-cb7c-45c2-a688-bb1543d2372b",
+      "name": "template genarte",
+      "credentials": {
+        "openAiApi": {
+          "id": "uz3nitVeBlJjcLbO",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When Row Added to Sheet": {
+      "main": [
+        [
+          {
+            "node": "Workflow Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workflow Configuration": {
+      "main": [
+        [
+          {
+            "node": "Get Template Data",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Combine Sheet Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Template Data": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare AI Prompt Data": {
+      "main": [
+        [
+          {
+            "node": "Generate Email Content",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Combine Sheet Data1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Structure Email Output": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Generate Email Content",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Email Content": {
+      "main": [
+        [
+          {
+            "node": "Combine Sheet Data1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Email Fields": {
+      "main": [
+        [
+          {
+            "node": "template genarte",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "Combine Sheet Data": {
+      "main": [
+        [
+          {
+            "node": "Prepare AI Prompt Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine Sheet Data1": {
+      "main": [
+        [
+          {
+            "node": "Format Email Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Combine Sheet Data",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        []
+      ]
+    },
+    "HTML": {
+      "main": [
+        [
+          {
+            "node": "Send Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate Email Content",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "template genarte": {
+      "main": [
+        [
+          {
+            "node": "HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "f1a77e3f-392e-47e7-a098-f5e6d2faa90f",
+  "meta": {
+    "instanceId": "7481cc0970c4a6b92c384374cfd6bbb7c6411d3078ee7f7ca6ea63cfc07bc3d9"
+  },
+  "id": "uLEPivAXT8u5dmZU",
+  "tags": []
+}
